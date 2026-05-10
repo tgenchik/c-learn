@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  /* Скроллбар */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #4c4c58; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #5d5d6c; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-lg
+           transition-all duration-200 active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-surface-800 hover:bg-surface-700 text-surface-200 font-medium rounded-lg
+           border border-surface-700 transition-all duration-200 active:scale-[0.97];
+  }
+
+  .btn-danger {
+    @apply px-5 py-2.5 bg-red-600/20 hover:bg-red-600/30 text-red-400 font-medium rounded-lg
+           border border-red-600/30 transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-surface-900 border border-surface-700 rounded-lg
+           text-white placeholder-surface-500 outline-none
+           focus:border-brand-500 focus:ring-1 focus:ring-brand-500/30
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-surface-900 border border-surface-800 rounded-xl p-5;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-easy { @apply bg-emerald-500/15 text-emerald-400; }
+  .badge-medium { @apply bg-amber-500/15 text-amber-400; }
+  .badge-hard { @apply bg-red-500/15 text-red-400; }
+
+  .status-AC { @apply text-success; }
+  .status-WA { @apply text-danger; }
+  .status-CE { @apply text-danger; }
+  .status-TLE { @apply text-warning; }
+  .status-MLE { @apply text-warning; }
+  .status-RE { @apply text-danger; }
+  .status-FF { @apply text-red-500; }
+  .status-pending { @apply text-surface-400; }
+}
